@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#8b5cf6">
+  <title>Happy Birthday, Alex!</title>
+
+  <style>
+    :root {
+      --purple: #8b5cf6;
+      --pink: #ec4899;
+      --yellow: #facc15;
+      --white: #ffffff;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      overflow-x: hidden;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      color: var(--white);
+      font-family: Arial, Helvetica, sans-serif;
+      background:
+        radial-gradient(circle at 20% 20%, #f472b6 0, transparent 25%),
+        radial-gradient(circle at 80% 80%, #38bdf8 0, transparent 25%),
+        linear-gradient(135deg, #4c1d95, #7c3aed 45%, #be185d);
+    }
+
+    .confetti {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .confetti-piece {
+      position: absolute;
+      top: -20px;
+      border-radius: 2px;
+      animation: fall linear forwards;
+    }
+
+    @keyframes fall {
+      0% {
+        transform: translate3d(0, -10vh, 0) rotate(0deg);
+        opacity: 1;
+      }
+
+      100% {
+        transform: translate3d(var(--drift), 110vh, 0) rotate(720deg);
+        opacity: 0.9;
+      }
+    }
+
+    .card {
+      position: relative;
+      z-index: 2;
+      width: min(100%, 680px);
+      padding: clamp(28px, 7vw, 60px);
+      text-align: center;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      border-radius: 28px;
+      background: rgba(255, 255, 255, 0.14);
+      box-shadow: 0 25px 70px rgba(0, 0, 0, 0.28);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+    }
+
+    .cake {
+      display: inline-block;
+      margin-bottom: 18px;
+      font-size: clamp(70px, 18vw, 110px);
+      animation: bounce 2s ease-in-out infinite;
+      filter: drop-shadow(0 10px 12px rgba(0, 0, 0, 0.22));
+    }
+
+    @keyframes bounce {
+      0%, 100% {
+        transform: translateY(0) rotate(-3deg);
+      }
+
+      50% {
+        transform: translateY(-12px) rotate(3deg);
+      }
+    }
+
+    .eyebrow {
+      margin-bottom: 10px;
+      color: #fde68a;
+      font-size: clamp(0.8rem, 3vw, 1rem);
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin-bottom: 18px;
+      font-size: clamp(2.25rem, 10vw, 5rem);
+      line-height: 1;
+      text-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+    }
+
+    .name {
+      display: block;
+      color: #fde047;
+    }
+
+    .message {
+      max-width: 520px;
+      margin: 0 auto 28px;
+      color: rgba(255, 255, 255, 0.9);
+      font-size: clamp(1rem, 4vw, 1.25rem);
+      line-height: 1.7;
+    }
+
+    button {
+      min-width: 190px;
+      min-height: 52px;
+      padding: 14px 24px;
+      border: 0;
+      border-radius: 999px;
+      color: #4c1d95;
+      background: linear-gradient(135deg, #fde047, #fb7185);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+      font: inherit;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 180ms ease, box-shadow 180ms ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    button:hover {
+      transform: translateY(-3px) scale(1.03);
+      box-shadow: 0 14px 35px rgba(0, 0, 0, 0.3);
+    }
+
+    button:active {
+      transform: scale(0.97);
+    }
+
+    button:focus-visible {
+      outline: 4px solid rgba(255, 255, 255, 0.85);
+      outline-offset: 4px;
+    }
+
+    .signature {
+      margin-top: 24px;
+      color: rgba(255, 255, 255, 0.72);
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 480px) {
+      body {
+        padding: 16px;
+      }
+
+      .card {
+        border-radius: 22px;
+      }
+
+      button {
+        width: 100%;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .cake {
+        animation: none;
+      }
+
+      .confetti-piece {
+        animation-duration: 1ms !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="confetti" id="confetti" aria-hidden="true"></div>
+
+  <main class="card">
+    <div class="cake" aria-hidden="true">🎂</div>
+
+    <p class="eyebrow">A special day for a special person</p>
+
+    <h1>
+      Happy Birthday,
+      <span class="name">Alex!</span>
+    </h1>
+
+    <p class="message">
+      May your birthday be filled with happiness, laughter, wonderful
+      memories, and everything you have been wishing for. Have an amazing day!
+    </p>
+
+    <button id="celebrateButton" type="button">
+      🎉 Celebrate Again
+    </button>
+
+    <p class="signature">Made with ❤️ just for you</p>
+  </main>
+
+  <script>
+    const confettiContainer = document.getElementById("confetti");
+    const celebrateButton = document.getElementById("celebrateButton");
+
+    const colors = [
+      "#facc15",
+      "#fb7185",
+      "#38bdf8",
+      "#4ade80",
+      "#ffffff",
+      "#c084fc"
+    ];
+
+    function launchConfetti(amount = 120) {
+      const fragment = document.createDocumentFragment();
+
+      for (let i = 0; i < amount; i++) {
+        const piece = document.createElement("span");
+        const size = Math.random() * 8 + 6;
+        const duration = Math.random() * 3 + 3;
+        const delay = Math.random() * 1.5;
+        const drift = Math.random() * 240 - 120;
+
+        piece.className = "confetti-piece";
+        piece.style.left = `${Math.random() * 100}%`;
+        piece.style.width = `${size}px`;
+        piece.style.height = `${size * 0.55}px`;
+        piece.style.backgroundColor =
+          colors[Math.floor(Math.random() * colors.length)];
+        piece.style.animationDuration = `${duration}s`;
+        piece.style.animationDelay = `${delay}s`;
+        piece.style.setProperty("--drift", `${drift}px`);
+
+        if (Math.random() > 0.5) {
+          piece.style.borderRadius = "50%";
+        }
+
+        piece.addEventListener("animationend", () => piece.remove());
+        fragment.appendChild(piece);
+      }
+
+      confettiContainer.appendChild(fragment);
+    }
+
+    celebrateButton.addEventListener("click", () => {
+      launchConfetti(150);
+    });
+
+    window.addEventListener("load", () => {
+      launchConfetti(180);
+    });
+  </script>
+</body>
+</html>
